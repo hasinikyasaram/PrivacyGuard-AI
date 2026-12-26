@@ -1,0 +1,46 @@
+:root {
+  --pg-on-accent: #211527;
+  --pgc-19151d: #19151d;
+  --pgc-231c28: #231c28;
+  --pgc-2c2432: #2c2432;
+  --pgc-382d3d: #382d3d;
+  --pgc-403146: #403146;
+  --pgc-47394c: #47394c;
+  --pgc-514057: #514057;
+  --pgc-594761: #594761;
+  --pgc-68586d: #68586d;
+  --pgc-86cba7: #86cba7;
+  --pgc-8f8094: #8f8094;
+  --pgc-b8a0dd: #b8a0dd;
+  --pgc-bbaebe: #bbaebe;
+  --pgc-c7a6e8: #c7a6e8;
+  --pgc-dcc2f2: #dcc2f2;
+  --pgc-ded1df: #ded1df;
+  --pgc-e6b46d: #e6b46d;
+  --pgc-ef898d: #ef898d;
+  --pgc-f1d2a2: #f1d2a2;
+  --pgc-f5edf4: #f5edf4;
+}
+:root[data-theme="light"] {
+  --pg-on-accent: #ffffff;
+  --pgc-19151d: #f8f3f8;
+  --pgc-231c28: #f1e8f2;
+  --pgc-2c2432: #fffafd;
+  --pgc-382d3d: #eee5f0;
+  --pgc-403146: #e5d8eb;
+  --pgc-47394c: #d9cbde;
+  --pgc-514057: #cbbad1;
+  --pgc-594761: #bda9c4;
+  --pgc-68586d: #806f87;
+  --pgc-86cba7: #287451;
+  --pgc-8f8094: #6b5b73;
+  --pgc-b8a0dd: #76539a;
+  --pgc-bbaebe: #62536b;
+  --pgc-c7a6e8: #704595;
+  --pgc-dcc2f2: #8354a5;
+  --pgc-ded1df: #4e4056;
+  --pgc-e6b46d: #88520d;
+  --pgc-ef898d: #a63749;
+  --pgc-f1d2a2: #74460a;
+  --pgc-f5edf4: #2c2332;
+}

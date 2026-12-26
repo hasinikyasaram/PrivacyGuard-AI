@@ -1,0 +1,261 @@
+{
+  "evaluated_at": "2026-12-26T09:05:01.051146+00:00",
+  "detector_mode": "isolation_forest",
+  "model_version": "iforest-v1.0",
+  "dataset": {
+    "type": "synthetic_held_out",
+    "random_seed": 303,
+    "total_test_sessions": 300,
+    "legitimate_sessions": 200,
+    "abusive_sessions": 100,
+    "unseen_variant_sessions": 55,
+    "category_counts": {
+      "normal_shopper": 100,
+      "fast_shopper": 50,
+      "authorized_bot": 50,
+      "suspicious_scraper": 60,
+      "slow_enum_scraper": 20,
+      "credential_probe": 20
+    },
+    "description": "Disjoint session-level synthetic test set: 100 normal shoppers, 50 fast shoppers (including 15 unseen bursty comparison shoppers), 50 authorized inventory bots, and 100 abusive simulated sessions (60 scrapers, 20 slow enumeration scrapers, 20 invalid-credential probes). Labels are never supplied to detector inputs."
+  },
+  "primary_approach": "isolation_forest_plus_policy",
+  "approaches": {
+    "rate_threshold_baseline": {
+      "label": "Rate Threshold Baseline",
+      "description": "Flags sessions with >= 20 requests in the 60s window.",
+      "metrics": {
+        "tp": 70,
+        "fp": 6,
+        "tn": 194,
+        "fn": 30,
+        "precision": 0.9211,
+        "recall": 0.7,
+        "false_positive_rate": 0.03,
+        "accuracy": 0.88,
+        "f1": 0.7955,
+        "avg_latency_ms": 0.0001,
+        "confusion_matrix": {
+          "actual_abusive_pred_limited": 70,
+          "actual_benign_pred_limited": 6,
+          "actual_benign_pred_allowed": 194,
+          "actual_abusive_pred_allowed": 30
+        }
+      },
+      "by_category": [
+        {
+          "category": "authorized_bot",
+          "ground_truth": "legitimate",
+          "total": 50,
+          "flagged": 0,
+          "allowed": 50,
+          "flag_rate": 0.0,
+          "correct_rate": 1.0
+        },
+        {
+          "category": "credential_probe",
+          "ground_truth": "abusive",
+          "total": 20,
+          "flagged": 0,
+          "allowed": 20,
+          "flag_rate": 0.0,
+          "correct_rate": 0.0
+        },
+        {
+          "category": "fast_shopper",
+          "ground_truth": "legitimate",
+          "total": 50,
+          "flagged": 6,
+          "allowed": 44,
+          "flag_rate": 0.12,
+          "correct_rate": 0.88
+        },
+        {
+          "category": "normal_shopper",
+          "ground_truth": "legitimate",
+          "total": 100,
+          "flagged": 0,
+          "allowed": 100,
+          "flag_rate": 0.0,
+          "correct_rate": 1.0
+        },
+        {
+          "category": "slow_enum_scraper",
+          "ground_truth": "abusive",
+          "total": 20,
+          "flagged": 14,
+          "allowed": 6,
+          "flag_rate": 0.7,
+          "correct_rate": 0.7
+        },
+        {
+          "category": "suspicious_scraper",
+          "ground_truth": "abusive",
+          "total": 60,
+          "flagged": 56,
+          "allowed": 4,
+          "flag_rate": 0.9333,
+          "correct_rate": 0.9333
+        }
+      ]
+    },
+    "behavioral_rules": {
+      "label": "Behavioral Rules",
+      "description": "Requires >= 2 corroborating signals; respects verified bot quota.",
+      "metrics": {
+        "tp": 98,
+        "fp": 15,
+        "tn": 185,
+        "fn": 2,
+        "precision": 0.8673,
+        "recall": 0.98,
+        "false_positive_rate": 0.075,
+        "accuracy": 0.9433,
+        "f1": 0.9202,
+        "avg_latency_ms": 0.0002,
+        "confusion_matrix": {
+          "actual_abusive_pred_limited": 98,
+          "actual_benign_pred_limited": 15,
+          "actual_benign_pred_allowed": 185,
+          "actual_abusive_pred_allowed": 2
+        }
+      },
+      "by_category": [
+        {
+          "category": "authorized_bot",
+          "ground_truth": "legitimate",
+          "total": 50,
+          "flagged": 0,
+          "allowed": 50,
+          "flag_rate": 0.0,
+          "correct_rate": 1.0
+        },
+        {
+          "category": "credential_probe",
+          "ground_truth": "abusive",
+          "total": 20,
+          "flagged": 20,
+          "allowed": 0,
+          "flag_rate": 1.0,
+          "correct_rate": 1.0
+        },
+        {
+          "category": "fast_shopper",
+          "ground_truth": "legitimate",
+          "total": 50,
+          "flagged": 14,
+          "allowed": 36,
+          "flag_rate": 0.28,
+          "correct_rate": 0.72
+        },
+        {
+          "category": "normal_shopper",
+          "ground_truth": "legitimate",
+          "total": 100,
+          "flagged": 1,
+          "allowed": 99,
+          "flag_rate": 0.01,
+          "correct_rate": 0.99
+        },
+        {
+          "category": "slow_enum_scraper",
+          "ground_truth": "abusive",
+          "total": 20,
+          "flagged": 18,
+          "allowed": 2,
+          "flag_rate": 0.9,
+          "correct_rate": 0.9
+        },
+        {
+          "category": "suspicious_scraper",
+          "ground_truth": "abusive",
+          "total": 60,
+          "flagged": 60,
+          "allowed": 0,
+          "flag_rate": 1.0,
+          "correct_rate": 1.0
+        }
+      ]
+    },
+    "isolation_forest_plus_policy": {
+      "label": "Isolation Forest + Policy",
+      "description": "Combines Isolation Forest anomaly scoring with corroborating signals and verified-auth quotas.",
+      "metrics": {
+        "tp": 100,
+        "fp": 14,
+        "tn": 186,
+        "fn": 0,
+        "precision": 0.8772,
+        "recall": 1.0,
+        "false_positive_rate": 0.07,
+        "accuracy": 0.9533,
+        "f1": 0.9346,
+        "avg_latency_ms": 2.4831,
+        "confusion_matrix": {
+          "actual_abusive_pred_limited": 100,
+          "actual_benign_pred_limited": 14,
+          "actual_benign_pred_allowed": 186,
+          "actual_abusive_pred_allowed": 0
+        }
+      },
+      "by_category": [
+        {
+          "category": "authorized_bot",
+          "ground_truth": "legitimate",
+          "total": 50,
+          "flagged": 0,
+          "allowed": 50,
+          "flag_rate": 0.0,
+          "correct_rate": 1.0
+        },
+        {
+          "category": "credential_probe",
+          "ground_truth": "abusive",
+          "total": 20,
+          "flagged": 20,
+          "allowed": 0,
+          "flag_rate": 1.0,
+          "correct_rate": 1.0
+        },
+        {
+          "category": "fast_shopper",
+          "ground_truth": "legitimate",
+          "total": 50,
+          "flagged": 8,
+          "allowed": 42,
+          "flag_rate": 0.16,
+          "correct_rate": 0.84
+        },
+        {
+          "category": "normal_shopper",
+          "ground_truth": "legitimate",
+          "total": 100,
+          "flagged": 6,
+          "allowed": 94,
+          "flag_rate": 0.06,
+          "correct_rate": 0.94
+        },
+        {
+          "category": "slow_enum_scraper",
+          "ground_truth": "abusive",
+          "total": 20,
+          "flagged": 20,
+          "allowed": 0,
+          "flag_rate": 1.0,
+          "correct_rate": 1.0
+        },
+        {
+          "category": "suspicious_scraper",
+          "ground_truth": "abusive",
+          "total": 60,
+          "flagged": 60,
+          "allowed": 0,
+          "flag_rate": 1.0,
+          "correct_rate": 1.0
+        }
+      ]
+    }
+  },
+  "comparison_note": "On this synthetic held-out set, Isolation Forest + policy achieved F1 0.935, outperforming behavioral rules (0.920) and the rate baseline (0.795).",
+  "synthetic_disclaimer": "These metrics are measured on synthetic traffic sessions and do NOT establish real-world production accuracy. Real deployments require site-specific labeled baselines and ongoing false-positive monitoring."
+}
