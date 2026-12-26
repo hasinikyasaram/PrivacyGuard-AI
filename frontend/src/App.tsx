@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { DrawCheck, getInitialTheme, type Theme } from '@/components/Interactive'
+import { JudgeDemo } from '@/components/JudgeDemo'
 import { OperatorLoginModal } from '@/components/OperatorLoginModal'
 import { Landing, PreviewDialog, WorkspaceHeader, WorkspaceSection } from '@/components/Experience'
 import type { Destination, SectionId } from '@/components/Experience'
@@ -28,6 +29,18 @@ export default function App() {
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
   const [tab, setTab] = useState<NavTab>('overview')
   const [welcome, setWelcome] = useState(true)
+  const [judgeMode, setJudgeMode] = useState(() => window.location.hash === '#judge')
+  useEffect(() => {
+    const sync = () => setJudgeMode(window.location.hash === '#judge')
+    window.addEventListener('hashchange', sync)
+    window.addEventListener('popstate', sync)
+    return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('popstate', sync) }
+  }, [])
+  const openJudge = () => { window.location.hash = 'judge'; setJudgeMode(true); window.scrollTo(0, 0) }
+  const exitJudge = () => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    setJudgeMode(false); setWelcome(true); setTab('overview'); window.scrollTo(0, 0)
+  }
   const [focused, setFocused] = useState<SectionId | null>(null)
   const [loginConfirmed, setLoginConfirmed] = useState(false)
   const [connected, setConnected] = useState(false)
@@ -144,19 +157,20 @@ export default function App() {
   }, [authenticated, handleUnauthorized])
 
   useEffect(() => {
+    if (judgeMode) return
     void fetchLive()
     const intervalMs = authenticated && metrics?.simulation.status === 'running' ? 750 : 2500
     const timer = window.setInterval(() => {
       void fetchLive()
     }, intervalMs)
     return () => window.clearInterval(timer)
-  }, [authenticated, fetchLive, metrics?.simulation.status])
+  }, [authenticated, fetchLive, judgeMode, metrics?.simulation.status])
 
   useEffect(() => {
-    if (authenticated) {
+    if (authenticated && !judgeMode) {
       void fetchStaticTabs()
     }
-  }, [authenticated, fetchStaticTabs])
+  }, [authenticated, fetchStaticTabs, judgeMode])
 
   const runProtected = useCallback(
     async (reason: string, fn: () => Promise<void>) => {
@@ -323,9 +337,11 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
+  if (judgeMode) return <JudgeDemo onExit={exitJudge} theme={theme} onToggleTheme={toggleTheme} />
+
   return <div className="pg-app">
     {(welcome || !authenticated) && tab !== 'store' ? (
-      <Landing onLogin={authenticated ? enterConsole : openLoginPrompt} onStore={goStore} onPreview={openPreview}
+      <Landing onLogin={authenticated ? enterConsole : openLoginPrompt} onStore={goStore} onJudge={openJudge} onPreview={openPreview}
         theme={theme} onToggleTheme={toggleTheme} signedIn={authenticated} />
     ) : <>
       <WorkspaceHeader authenticated={authenticated} connected={connected} theme={theme} onToggleTheme={toggleTheme}

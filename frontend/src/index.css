@@ -414,3 +414,30 @@ button { cursor: pointer; }
   .picker-card, .stage-focus { animation: none; }
   .preview-rail > *, .picker-grid > * { translate: none; transition: none; }
 }
+
+/* Public judge workspace, backed only by bundled synthetic recordings. */
+.judge-entry { border-color: var(--pg-accent); color: var(--pg-accent); }
+.judge-shell { min-height: 100vh; background: var(--pg-bg); color: var(--pg-ink); }
+.judge-badge { color: var(--pg-sage); border: 1px solid var(--pg-sage); border-radius: 20px; padding: 5px 10px; font-size: 12px; }
+.judge-content { max-width: 1250px; display: grid; gap: 20px; }
+.judge-content .workspace-intro { margin-bottom: 0; }
+.judge-panel { padding: clamp(18px, 3vw, 32px); background: var(--pg-card); border: 1px solid var(--pg-border); border-radius: 18px; display: grid; gap: 12px; min-width: 0; }
+.judge-panel h2 { font-size: clamp(20px, 2vw, 28px); font-weight: 700; letter-spacing: -.035em; display: flex; align-items: center; gap: 8px; }
+.judge-panel h3 { font-size: 15px; font-weight: 650; }
+.judge-muted { color: var(--pg-muted); font-size: 14px; line-height: 1.6; }
+.judge-scenarios, .judge-tools, .judge-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.judge-selected { border-color: var(--pg-accent) !important; color: var(--pg-accent) !important; background: var(--pg-surface) !important; }
+.judge-progress { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--pg-muted); }
+.judge-progress progress { flex: 1 1 140px; height: 8px; accent-color: var(--pg-accent); }
+.judge-tabs button { border: 1px solid var(--pg-border); border-radius: 12px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 7px; background: var(--pg-card); font-size: 14px; }
+.judge-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.judge-metrics > div { padding: 14px; background: var(--pg-surface); border: 1px solid var(--pg-border); border-radius: 12px; display: grid; gap: 7px; overflow-wrap: anywhere; }
+.judge-metrics small, .judge-events small { color: var(--pg-muted); font-size: 12px; }
+.judge-metrics strong { font-size: 23px; font-weight: 700; }
+.judge-events { display: grid; gap: 8px; max-height: 420px; overflow: auto; }
+.judge-events > div { border: 1px solid var(--pg-border); background: var(--pg-surface); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.judge-events small { display: block; margin-top: 4px; }
+.judge-warn { color: #d65c68; }
+.judge-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.judge-chips code { padding: 5px 8px; border: 1px solid var(--pg-border); border-radius: 7px; font-size: 12px; }
+@media(max-width: 640px) { .judge-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .landing-hero .hero-actions { gap: 6px; } }

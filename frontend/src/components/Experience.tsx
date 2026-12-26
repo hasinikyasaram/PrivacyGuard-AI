@@ -118,8 +118,8 @@ export function PreviewRail({ onPreview }: { onPreview: (id: SectionId) => void 
   </div>
 }
 
-export function Landing({ onLogin, onStore, onPreview, theme, onToggleTheme, signedIn }: {
-  onLogin: () => void; onStore: () => void; onPreview: (id: SectionId) => void
+export function Landing({ onLogin, onStore, onJudge, onPreview, theme, onToggleTheme, signedIn }: {
+  onLogin: () => void; onStore: () => void; onJudge: () => void; onPreview: (id: SectionId) => void
   theme: Theme; onToggleTheme: () => void; signedIn: boolean
 }) {
   return <div className="landing" onPointerMove={e => {
@@ -148,6 +148,7 @@ export function Landing({ onLogin, onStore, onPreview, theme, onToggleTheme, sig
       <div className="hero-actions">
         <button className="pg-primary" onClick={onLogin}><KeyRound size={18} /> {signedIn ? 'Open Operator Console' : 'Operator Sign In'}</button>
         <button className="pg-secondary" onClick={onStore}><ShoppingBag size={18} /> Browse Demo Store</button>
+        <button className="pg-secondary judge-entry" onClick={onJudge}><ShieldCheck size={18} /> Try as Judge</button>
       </div>
       <a className="scroll-cue" href="#explore"><ArrowDown size={15} /> Scroll to explore</a>
     </section>
